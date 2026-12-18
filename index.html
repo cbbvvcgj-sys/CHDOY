@@ -9,22 +9,19 @@
       --bg-start: #fdf2f8;
       --bg-mid: #f5f3ff;
       --bg-end: #eff6ff;
-      --card-bg: rgba(255, 255, 255, 0.88);
+      --card-bg: rgba(255, 255, 255, 0.9);
       --text-main: #2e1065;
       --text-sub: #6b21a8;
       --accent: #ec4899;
       --accent-2: #8b5cf6;
-      --border: rgba(236, 72, 153, 0.18);
-      --shadow: 0 16px 40px rgba(139, 92, 246, 0.14);
+      --border: rgba(236, 72, 153, 0.22);
+      --shadow: 0 16px 40px rgba(139, 92, 246, 0.16);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html, body {
       max-width: 100vw;
       overflow-x: hidden;
     }
-
     body {
       min-height: 100vh;
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -33,10 +30,9 @@
       display: flex;
       justify-content: center;
       align-items: flex-start;
-      padding: 24px 14px 64px;
+      padding: 28px 14px 64px;
       position: relative;
     }
-
     .floating-layer, .particle-layer {
       position: fixed;
       inset: 0;
@@ -45,225 +41,281 @@
     }
     .floating-layer { z-index: 0; }
     .particle-layer { z-index: 15; }
-
     .float-item {
       position: absolute;
       bottom: -40px;
       animation: floatUp linear forwards;
       opacity: 0;
     }
-
-    body.paused .float-item {
-      animation-play-state: paused;
-    }
-
     @keyframes floatUp {
       0% { transform: translateY(0) scale(0.85); opacity: 0; }
       15% { opacity: 0.85; }
       85% { opacity: 0.75; }
       100% { transform: translateY(-110vh) rotate(24deg) scale(1.1); opacity: 0; }
     }
-
     .burst-particle {
       position: fixed;
       font-size: 18px;
       pointer-events: none;
       animation: burstFly 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-
     @keyframes burstFly {
-      0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
-      100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.25) rotate(25deg); opacity: 0; }
+      0% { transform: translate(0, 0) scale(0.6); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(1.25); opacity: 0; }
     }
-
-    .container { width: 100%; max-width: 540px; position: relative; z-index: 1; min-width: 0; }
-    .header { text-align: center; margin-bottom: 18px; padding-top: 12px; }
-    .cat-badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(255, 255, 255, 0.92); border: 1px solid var(--border);
-      padding: 6px 14px; border-radius: 999px; font-size: 13px; color: var(--text-sub);
+    .app {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 520px;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
     }
     h1 {
-      font-size: clamp(22px, 6vw, 27px); font-weight: 800; margin-top: 8px;
-      background: linear-gradient(90deg, #db2777, #7c3aed);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      font-size: 20px;
+      text-align: center;
+      margin-bottom: 6px;
     }
-    .subtitle { font-size: 13.5px; color: #6b7280; margin-top: 6px; }
-
+    .subtitle {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 18px;
+    }
     .tabs {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-      background: rgba(255, 255, 255, 0.7); padding: 6px; border-radius: 18px;
-      border: 1px solid var(--border); margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 18px;
     }
     .tab-btn {
-      border: none; background: transparent; padding: 11px 8px; border-radius: 14px;
-      font-size: clamp(13.5px, 3.8vw, 15px); font-weight: 700; color: var(--text-sub); cursor: pointer;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-main);
+      font-weight: 600;
+      cursor: pointer;
     }
-    .tab-btn.active { background: linear-gradient(135deg, #ec4899, #8b5cf6); color: #fff; }
-
-    .card {
-      position: relative; background: var(--card-bg); border: 1.5px solid var(--border);
-      border-radius: 26px; padding: 22px 18px; box-shadow: var(--shadow); min-width: 0;
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border-color: transparent;
     }
     .panel { display: none; }
     .panel.active { display: block; }
-
-    .praise-box {
-      min-height: 150px; background: linear-gradient(145deg, #fff, #fdf4ff);
-      border: 1px dashed rgba(139, 92, 246, 0.32); border-radius: 20px; padding: 20px 16px;
-      display: flex; flex-direction: column; justify-content: center; align-items: center;
-      text-align: center; margin-bottom: 16px;
+    .box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 16px;
+      text-align: center;
+      min-height: 132px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
     }
-    .praise-tag { font-size: 12px; color: #9333ea; background: #f3e8ff; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; font-weight: 600; }
-    .praise-text { font-size: clamp(16px, 4.4vw, 18px); line-height: 1.65; font-weight: 600; word-break: break-word; }
+    .tag {
+      font-size: 12px;
+      color: var(--accent-2);
+      font-weight: 600;
+    }
+    .result-text {
+      font-size: 18px;
+      line-height: 1.5;
+      font-weight: 700;
+    }
+    .meta {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    button.primary {
+      flex: 1;
+      min-width: 140px;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.ghost {
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-main);
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .add-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .add-row input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(46, 16, 101, 0.92);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 30;
+      pointer-events: none;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-layer" id="floatingLayer"></div>
+  <div class="particle-layer" id="particleLayer"></div>
 
-    .praise-actions { display
-                       <script>
+  <main class="app">
+    <h1>赛博猫猫夸夸机 & 今天吃什么 v3.0</h1>
+    <p class="subtitle">喵～先吸一口电子猫薄荷，再决定今天吃啥</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="praise">夸夸机</button>
+      <button class="tab-btn" data-tab="food">吃什么</button>
+    </div>
+
+    <section class="panel active" id="panel-praise">
+      <div class="box">
+        <div class="tag" id="praiseTag">准备就绪</div>
+        <div class="result-text" id="praiseText">点一下按钮，让赛博猫猫开始夸你！</div>
+      </div>
+      <div class="meta" id="praiseCountText">今日已夸夸：0 次</div>
+      <div class="actions">
+        <button class="primary" id="praiseBtn">喵～夸夸我</button>
+        <button class="ghost" id="copyPraiseBtn">复制</button>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-food">
+      <div class="box">
+        <div class="tag">今日投喂建议</div>
+        <div class="result-text" id="foodResult">点一下抽签，看看今天吃什么</div>
+      </div>
+      <div class="actions">
+        <button class="primary" id="spinBtn">帮我选一个</button>
+      </div>
+      <div class="add-row">
+        <input id="foodInput" type="text" placeholder="加一道你想吃的，比如：寿喜烧" />
+        <button class="ghost" id="addFoodBtn">添加</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
     const PRAISES = [
-      "你今天能认真看到这里，就已经比昨天更厉害一点点啦！",
-      "别看你平时好像懒洋洋的，其实脑子里藏着好多闪闪发光的点子呢。",
-      "哪怕今天只完成了一件小事，也是实实在在的前进，猫猫为你鼓掌！",
-      "你的审美和直觉一直都很在线，相信自己的眼光就好啦。",
-      "遇到卡壳的时候没有直接摆烂，而是愿意折腾和尝试，这点超酷的！",
-      "今天也是值得被好好善待的一天，先给自己倒杯水或者吃点好吃的吧。",
-      "你身上那种松弛又带点小倔强的劲儿，其实特别迷人。",
-      "不用跟别人卷进度，按你自己的节奏慢慢走，一样能走到想去的地方。",
-      "能把复杂的事情用大白话讲明白，说明你其实是个很通透的人。",
-      "今天辛苦啦！哪怕什么大成就都没有，光是平安度过一天就很棒。",
-      "你的好奇心就是最好的超能力，保持这份新鲜感永远不会老。",
-      "有时候慢半拍不是落后，只是你在悄悄蓄力准备跳得更高。",
-      "你笑起来或者心情变好的时候，整个空气都会跟着软下来。",
-      "敢于迈出第一步的人已经赢了一大半，剩下的交给时间就好。",
-      "别太苛责自己啦，连猫猫偶尔也会打盹、踩空或者发呆的。",
-      "你其实比自己想象中更有韧性，很多难关你都一路闯过来了。",
-      "喜欢认真生活、认真玩耍的你，怎么看都是宝藏一枚。",
-      "今天的小烦恼先交给猫猫保管，今晚只负责开心和休息！",
-      "你的灵感像小火花一样，只要愿意点亮，随时都能派上用场。",
-      "不需要时刻完美，做真实的自己就已经足够可爱了。",
-      "每一次提问和试错都是在攒经验值，你现在比以前更懂行啦。",
-      "愿你今天收获一个小惊喜、一句好听的话，还有一顿合胃口的饭。",
-      "你对喜欢的东西特别真诚，这份热忱在什么时候都很珍贵。",
-      "就算今天有点累，也别忘了给自己留一点喘息的空间哦。",
-      "喵呜～本喵宣布：今天你就是全场最佳 MVP！"
+      "你今天连发呆都像在给赛博世界充电，太强了！",
+      "能把 GitHub 折腾到上线的人，抗压能力已经满级。",
+      "你不是在摸鱼，你是在用猫猫直觉校准宇宙频率。",
+      "今天也是值得奖励自己一顿好吃的日子喵～"
     ];
-
-    const DEFAULT_FOODS = [
-      "🍜 牛肉拉面", "🍲 番茄小火锅", "🍗 照烧鸡腿饭", "🥟 鲜肉煎饺",
-      "🍛 日式咖喱蛋包饭", "🥗 烤鸡胸牛油果沙拉", "🌮 墨西哥卷饼", "🍝 奶油培根意面",
-      "🥘 麻辣烫", "🍣 三文鱼寿司拼盘", "🥪 芝士火腿三明治", "🍚 腊味煲仔饭"
+    const FOODS = [
+      "麻辣烫", "牛肉面", "螺蛳粉", "日式咖喱饭",
+      "烤肉拌饭", "煎饼果子", "番茄肥牛米线", "萨莉亚"
     ];
-
-    const MAX_FOODS = 30;
-    const STORAGE_KEY = "cyber_cat_tool_v3_state";
+    const STORAGE_KEY = "cyber_cat_v3_state";
 
     function getTodayKey() {
-      const now = new Date();
-      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+      const d = new Date();
+      return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
     }
 
-    function sanitizeFoods(rawList) {
-      if (!Array.isArray(rawList)) return [...DEFAULT_FOODS];
-      const cleaned = [];
-      for (const item of rawList) {
-        if (typeof item !== "string") continue;
-        const trimmed = item.trim().slice(0, 16);
-        if (!trimmed || cleaned.includes(trimmed)) continue;
-        cleaned.push(trimmed);
-        if (cleaned.length >= MAX_FOODS) break;
+    let state = {
+      date: getTodayKey(),
+      todayPraiseCount: 0,
+      bag: [],
+      foods: [...FOODS]
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (saved && Array.isArray(saved.foods) && saved.foods.length) {
+        state = { ...state, ...saved };
       }
-      return cleaned.length > 0 ? cleaned : [...DEFAULT_FOODS];
-    }
+    } catch (_) {}
 
-    function loadState() {
-      const today = getTodayKey();
-      const fallback = {
-        date: today,
-        todayPraiseCount: 0,
-        bag: [],
-        foods: [...DEFAULT_FOODS]
-      };
+    function saveState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return fallback;
-        const parsed = JSON.parse(raw);
-        if (!parsed || typeof parsed !== "object") return fallback;
-        const sameDay = parsed.date === today;
-        const count = sameDay && Number.isInteger(parsed.todayPraiseCount) && parsed.todayPraiseCount >= 0
-          ? parsed.todayPraiseCount : 0;
-        const bag = Array.isArray(parsed.bag)
-          ? parsed.bag.filter((n) => Number.isInteger(n) && n >= 0 && n < PRAISES.length) : [];
-        return {
-          date: today,
-          todayPraiseCount: count,
-          bag,
-          foods: sanitizeFoods(parsed.foods)
-        };
-      } catch {
-        return fallback;
-      }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
     }
 
-    const state = loadState();
-    const saveState = () => {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
-    };
-
-    let toastTimer = null;
-    const showToast = (msg) => {
-      const toast = document.getElementById("toast");
-      toast.textContent = msg;
-      toast.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
-    };
-
-    let isPageHidden = document.hidden;
     const floatingLayer = document.getElementById("floatingLayer");
-    const FLOAT_ICONS = ["💗", "✨", "🐾", "💜", "🌸"];
+    const particleLayer = document.getElementById("particleLayer");
+    const toastEl = document.getElementById("toast");
 
-    function spawnFloatIcon() {
-      if (isPageHidden) return;
-      const el = document.createElement("span");
-      el.className = "float-item";
-      el.textContent = FLOAT_ICONS[Math.floor(Math.random() * FLOAT_ICONS.length)];
-      el.style.left = `${Math.random() * 92 + 4}%`;
-      el.style.fontSize = `${Math.random() * 10 + 14}px`;
-      const duration = Math.random() * 4 + 6;
-      el.style.animationDuration = `${duration}s`;
-      floatingLayer.appendChild(el);
-      setTimeout(() => el.remove(), duration * 1000);
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      setTimeout(() => toastEl.classList.remove("show"), 1800);
     }
 
-    setInterval(spawnFloatIcon, 1800);
-    spawnFloatIcon();
-
-    document.addEventListener("visibilitychange", () => {
-      isPageHidden = document.hidden;
-      document.body.classList.toggle("paused", isPageHidden);
-      if (!isPageHidden) spawnFloatIcon();
-    });
-
-    const particleLayer = document.getElementById("particleLayer");
-    const BURST_ICONS = ["🐾", "💖", "✨", "🌟", "💜"];
-    function spawnBurst(anchorEl) {
-      if (isPageHidden) return;
-      const rect = anchorEl.getBoundingClientRect();
+    function spawnBurst(el) {
+      const rect = el.getBoundingClientRect();
       const cx = rect.left + rect.width / 2;
       const cy = rect.top + rect.height / 2;
-      for (let i = 0; i < 12; i++) {
+      const glyphs = ["✨", "🐾", "💜", "🌸"];
+      for (let i = 0; i < 8; i++) {
         const p = document.createElement("span");
         p.className = "burst-particle";
-        p.textContent = BURST_ICONS[i % BURST_ICONS.length];
-        const angle = (Math.PI * 2 * i) / 12 + (Math.random() - 0.5) * 0.35;
-        const dist = 55 + Math.random() * 65;
+        p.textContent = glyphs[i % glyphs.length];
         p.style.left = `${cx}px`;
         p.style.top = `${cy}px`;
+        const angle = (Math.PI * 2 * i) / 8;
+        const dist = 56 + Math.random() * 24;
         p.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
         p.style.setProperty("--dy", `${Math.sin(angle) * dist - 18}px`);
         particleLayer.appendChild(p);
         setTimeout(() => p.remove(), 760);
       }
     }
+
+    setInterval(() => {
+      const item = document.createElement("span");
+      item.className = "float-item";
+      item.textContent = Math.random() > 0.5 ? "🐾" : "✨";
+      item.style.left = `${Math.random() * 92}%`;
+      item.style.fontSize = `${14 + Math.random() * 12}px`;
+      item.style.animationDuration = `${6 + Math.random() * 5}s`;
+      floatingLayer.appendChild(item);
+      setTimeout(() => item.remove(), 11500);
+    }, 1800);
 
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -288,7 +340,6 @@
       }
       praiseCountText.textContent = `今日已夸夸：${state.todayPraiseCount} 次`;
     }
-    syncDailyCount();
 
     function refillBag() {
       const indices = PRAISES.map((_, i) => i);
@@ -299,13 +350,14 @@
       state.bag = indices;
     }
 
+    syncDailyCount();
+
     praiseBtn.addEventListener("click", () => {
       syncDailyCount();
-      if (state.bag.length === 0) refillBag();
+      if (!state.bag.length) refillBag();
       const idx = state.bag.pop();
       state.todayPraiseCount += 1;
       saveState();
-
       praiseTag.textContent = `夸夸 #${idx + 1}`;
       praiseText.textContent = PRAISES[idx];
       praiseCountText.textContent = `今日已夸夸：${state.todayPraiseCount} 次`;
@@ -317,7 +369,7 @@
       try {
         await navigator.clipboard.writeText(text);
         showToast("已复制到剪贴板～");
-      } catch {
+      } catch (_) {
         showToast("复制失败，可长按上方文字复制");
       }
     });
@@ -326,4 +378,22 @@
     const spinBtn = document.getElementById("spinBtn");
     const foodInput = document.getElementById("foodInput");
     const addFoodBtn = document.getElementById("addFoodBtn");
-    const
+
+    spinBtn.addEventListener("click", () => {
+      const pick = state.foods[Math.floor(Math.random() * state.foods.length)];
+      foodResult.textContent = pick;
+      spawnBurst(spinBtn);
+    });
+
+    addFoodBtn.addEventListener("click", () => {
+      const val = foodInput.value.trim();
+      if (!val) return;
+      state.foods.push(val);
+      saveState();
+      foodInput.value = "";
+      foodResult.textContent = val;
+      showToast(`已加入：${val}`);
+    });
+  </script>
+</body>
+</html>
