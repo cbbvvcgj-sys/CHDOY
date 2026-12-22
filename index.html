@@ -3,397 +3,105 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>赛博猫猫夸夸机 & 今天吃什么 v3.0</title>
+  <meta name="description" content="赛博猫猫夸夸机 & 今天吃什么：点一下被猫猫夸夸，再帮你决定今天吃啥。手机打开就能玩。" />
+  <meta property="og:title" content="赛博猫猫夸夸机 & 今天吃什么" />
+  <meta property="og:description" content="点一下被猫猫夸夸，再帮你决定今天吃啥。手机打开就能玩。" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐱</text></svg>" />
+  <title>赛博猫猫夸夸机 & 今天吃什么 v3.1</title>
   <style>
-    :root {
-      --bg-start: #fdf2f8;
-      --bg-mid: #f5f3ff;
-      --bg-end: #eff6ff;
-      --card-bg: rgba(255, 255, 255, 0.9);
-      --text-main: #2e1065;
-      --text-sub: #6b21a8;
-      --accent: #ec4899;
-      --accent-2: #8b5cf6;
-      --border: rgba(236, 72, 153, 0.22);
-      --shadow: 0 16px 40px rgba(139, 92, 246, 0.16);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      max-width: 100vw;
-      overflow-x: hidden;
-    }
-    body {
-      min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-      color: var(--text-main);
-      background: linear-gradient(135deg, var(--bg-start), var(--bg-mid), var(--bg-end));
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      padding: 28px 14px 64px;
-      position: relative;
-    }
-    .floating-layer, .particle-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-    .floating-layer { z-index: 0; }
-    .particle-layer { z-index: 15; }
-    .float-item {
-      position: absolute;
-      bottom: -40px;
-      animation: floatUp linear forwards;
-      opacity: 0;
-    }
-    @keyframes floatUp {
-      0% { transform: translateY(0) scale(0.85); opacity: 0; }
-      15% { opacity: 0.85; }
-      85% { opacity: 0.75; }
-      100% { transform: translateY(-110vh) rotate(24deg) scale(1.1); opacity: 0; }
-    }
-    .burst-particle {
-      position: fixed;
-      font-size: 18px;
-      pointer-events: none;
-      animation: burstFly 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    @keyframes burstFly {
-      0% { transform: translate(0, 0) scale(0.6); opacity: 1; }
-      100% { transform: translate(var(--dx), var(--dy)) scale(1.25); opacity: 0; }
-    }
-    .app {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 520px;
-      background: var(--card-bg);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 24px 20px;
-      box-shadow: var(--shadow);
-    }
-    h1 {
-      font-size: 20px;
-      text-align: center;
-      margin-bottom: 6px;
-    }
-    .subtitle {
-      text-align: center;
-      font-size: 13px;
-      color: var(--text-sub);
-      margin-bottom: 18px;
-    }
-    .tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-    .tab-btn {
-      padding: 10px 12px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text-main);
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .tab-btn.active {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
-      border-color: transparent;
-    }
-    .panel { display: none; }
-    .panel.active { display: block; }
-    .box {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px 16px;
-      text-align: center;
-      min-height: 132px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .tag {
-      font-size: 12px;
-      color: var(--accent-2);
-      font-weight: 600;
-    }
-    .result-text {
-      font-size: 18px;
-      line-height: 1.5;
-      font-weight: 700;
-    }
-    .meta {
-      font-size: 12px;
-      color: var(--text-sub);
-      margin-bottom: 12px;
-      text-align: center;
-    }
-    .actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    button.primary {
-      flex: 1;
-      min-width: 140px;
-      padding: 12px 16px;
-      border: none;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    button.ghost {
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text-main);
-      font-size: 14px;
-      cursor: pointer;
-    }
-    .add-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-    }
-    .add-row input {
-      flex: 1;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      font-size: 14px;
-    }
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 28px;
-      transform: translateX(-50%) translateY(20px);
-      background: rgba(46, 16, 101, 0.92);
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      opacity: 0;
-      transition: all 0.25s ease;
-      z-index: 30;
-      pointer-events: none;
-    }
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    :root{--bg-start:#fdf2f8;--bg-mid:#f5f3ff;--bg-end:#eff6ff;--card-bg:rgba(255,255,255,.9);--text-main:#2e1065;--text-sub:#6b21a8;--accent:#ec4899;--accent-2:#8b5cf6;--border:rgba(236,72,153,.22);--shadow:0 16px 40px rgba(139,92,246,.16)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{max-width:100vw;overflow-x:hidden}
+    body{min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--text-main);background:linear-gradient(135deg,var(--bg-start),var(--bg-mid),var(--bg-end));display:flex;justify-content:center;align-items:flex-start;padding:28px 14px 64px;position:relative}
+    .floating-layer,.particle-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+    .floating-layer{z-index:0}.particle-layer{z-index:15}
+    .float-item{position:absolute;bottom:-40px;animation:floatUp linear forwards;opacity:0}
+    @keyframes floatUp{0%{transform:translateY(0) scale(.85);opacity:0}15%{opacity:.85}85%{opacity:.75}100%{transform:translateY(-110vh) rotate(24deg) scale(1.1);opacity:0}}
+    .burst-particle{position:fixed;font-size:18px;pointer-events:none;animation:burstFly .75s cubic-bezier(.22,1,.36,1) forwards}
+    @keyframes burstFly{0%{transform:translate(0,0) scale(.6);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.25);opacity:0}}
+    .app{position:relative;z-index:2;width:100%;max-width:520px;background:var(--card-bg);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:24px;padding:24px 20px;box-shadow:var(--shadow)}
+    h1{font-size:20px;text-align:center;margin-bottom:6px}
+    .subtitle{text-align:center;font-size:13px;color:var(--text-sub);margin-bottom:18px}
+    .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+    .tab-btn{padding:10px 12px;border-radius:14px;border:1px solid var(--border);background:#fff;color:var(--text-main);font-weight:600;cursor:pointer}
+    .tab-btn.active{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border-color:transparent}
+    .panel{display:none}.panel.active{display:block}
+    .box{background:#fff;border:1px solid var(--border);border-radius:18px;padding:20px 16px;text-align:center;min-height:132px;display:flex;flex-direction:column;justify-content:center;gap:8px;margin-bottom:14px}
+    .tag{font-size:12px;color:var(--accent-2);font-weight:600}
+    .result-text{font-size:18px;line-height:1.5;font-weight:700}
+    .meta{font-size:12px;color:var(--text-sub);margin-bottom:12px;text-align:center}
+    .actions{display:flex;gap:10px;flex-wrap:wrap}
+    button.primary{flex:1;min-width:140px;padding:12px 16px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+    button.ghost{padding:12px 14px;border-radius:14px;border:1px solid var(--border);background:#fff;color:var(--text-main);font-size:14px;cursor:pointer}
+    .add-row{display:flex;gap:8px;margin-top:12px}
+    .add-row input{flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--border);font-size:14px}
+    .food-list{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+    .food-chip{display:inline-flex;align-items:center;gap:6px;background:#fdf2f8;border:1px solid var(--border);border-radius:999px;padding:6px 8px 6px 12px;font-size:13px}
+    .food-chip button{border:none;background:#fff;border-radius:999px;width:20px;height:20px;cursor:pointer;color:var(--accent);line-height:1}
+    .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:rgba(46,16,101,.92);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;opacity:0;transition:all .25s ease;z-index:30;pointer-events:none;max-width:90vw;text-align:center}
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   </style>
 </head>
 <body>
   <div class="floating-layer" id="floatingLayer"></div>
   <div class="particle-layer" id="particleLayer"></div>
-
   <main class="app">
-    <h1>赛博猫猫夸夸机 & 今天吃什么 v3.0</h1>
+    <h1>赛博猫猫夸夸机 & 今天吃什么 v3.1</h1>
     <p class="subtitle">喵～先吸一口电子猫薄荷，再决定今天吃啥</p>
-
     <div class="tabs">
       <button class="tab-btn active" data-tab="praise">夸夸机</button>
       <button class="tab-btn" data-tab="food">吃什么</button>
     </div>
-
     <section class="panel active" id="panel-praise">
-      <div class="box">
-        <div class="tag" id="praiseTag">准备就绪</div>
-        <div class="result-text" id="praiseText">点一下按钮，让赛博猫猫开始夸你！</div>
-      </div>
+      <div class="box"><div class="tag" id="praiseTag">准备就绪</div><div class="result-text" id="praiseText">点一下按钮，让赛博猫猫开始夸你！</div></div>
       <div class="meta" id="praiseCountText">今日已夸夸：0 次</div>
-      <div class="actions">
-        <button class="primary" id="praiseBtn">喵～夸夸我</button>
-        <button class="ghost" id="copyPraiseBtn">复制</button>
-      </div>
+      <div class="actions"><button class="primary" id="praiseBtn">喵～夸夸我</button><button class="ghost" id="copyPraiseBtn">复制</button></div>
     </section>
-
     <section class="panel" id="panel-food">
-      <div class="box">
-        <div class="tag">今日投喂建议</div>
-        <div class="result-text" id="foodResult">点一下抽签，看看今天吃什么</div>
-      </div>
-      <div class="actions">
-        <button class="primary" id="spinBtn">帮我选一个</button>
-      </div>
-      <div class="add-row">
-        <input id="foodInput" type="text" placeholder="加一道你想吃的，比如：寿喜烧" />
-        <button class="ghost" id="addFoodBtn">添加</button>
-      </div>
+      <div class="box"><div class="tag">今日投喂建议</div><div class="result-text" id="foodResult">点一下抽签，看看今天吃什么</div></div>
+      <div class="actions"><button class="primary" id="spinBtn">帮我选一个</button><button class="ghost" id="resetFoodBtn">恢复默认</button></div>
+      <div class="add-row"><input id="foodInput" type="text" maxlength="20" placeholder="加一道你想吃的，比如：寿喜烧" /><button class="ghost" id="addFoodBtn">添加</button></div>
+      <div class="food-list" id="foodList"></div>
     </section>
   </main>
-
   <div class="toast" id="toast"></div>
-
   <script>
-    const PRAISES = [
-      "你今天连发呆都像在给赛博世界充电，太强了！",
-      "能把 GitHub 折腾到上线的人，抗压能力已经满级。",
-      "你不是在摸鱼，你是在用猫猫直觉校准宇宙频率。",
-      "今天也是值得奖励自己一顿好吃的日子喵～"
+    const PRAISES=[
+      "你今天连发呆都像在给赛博世界充电，太强了！","能把 GitHub 折腾到上线的人，抗压能力已经满级。","你不是在摸鱼，你是在用猫猫直觉校准宇宙频率。","今天也是值得奖励自己一顿好吃的日子喵～",
+      "你皱眉的样子，猫猫都想把小鱼干分你一半。","进度慢没关系，你一直在往前挪，这就很厉害。","你的脑洞要是开店，排队的人能绕地球一圈。","今天的你，比昨天又多攒了一点勇气值。",
+      "你认真起来的样子，连服务器都想给你开绿灯。","别小看自己，你已经熬过了很多个以为过不去的坎。","你的审美在线，猫猫的尾巴都为你竖起来了。","你今天的运气正在加载中，马上就好喵。",
+      "能坚持把小事做完的人，迟早能做成大事。","你的笑容有治愈 buff，周围的人都被你照亮了。","你不是普通玩家，你是隐藏关卡的主角。","今天也辛苦了，猫猫批准你多吃一口好吃的。",
+      "你的想法很有灵气，缺的只是被更多人看见。","你处理麻烦的样子，稳得像猫落地。","好运正在排队，下一位就是你。","你值得被温柔对待，包括被你自己。",
+      "你的努力不会白费，猫猫都记在小本本上了。","今天的你，电量和魅力都满格。","你一开口，难题都先怂了三分。","慢慢来，你走的每一步都算数。",
+      "你身上有种让人安心的靠谱感。","猫猫宣布：你今天的表现是五星好评。","你不是在等机会，你是在给机会铺路。","你的坚持，比任何捷径都酷。",
+      "今天也要相信，你比自己以为的更能打。","摸摸头，你已经做得很好了喵～"
     ];
-    const FOODS = [
-      "麻辣烫", "牛肉面", "螺蛳粉", "日式咖喱饭",
-      "烤肉拌饭", "煎饼果子", "番茄肥牛米线", "萨莉亚"
-    ];
-    const STORAGE_KEY = "cyber_cat_v3_state";
-
-    function getTodayKey() {
-      const d = new Date();
-      return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
-    }
-
-    let state = {
-      date: getTodayKey(),
-      todayPraiseCount: 0,
-      bag: [],
-      foods: [...FOODS]
-    };
-
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-      if (saved && Array.isArray(saved.foods) && saved.foods.length) {
-        state = { ...state, ...saved };
-      }
-    } catch (_) {}
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (_) {}
-    }
-
-    const floatingLayer = document.getElementById("floatingLayer");
-    const particleLayer = document.getElementById("particleLayer");
-    const toastEl = document.getElementById("toast");
-
-    function showToast(msg) {
-      toastEl.textContent = msg;
-      toastEl.classList.add("show");
-      setTimeout(() => toastEl.classList.remove("show"), 1800);
-    }
-
-    function spawnBurst(el) {
-      const rect = el.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      const glyphs = ["✨", "🐾", "💜", "🌸"];
-      for (let i = 0; i < 8; i++) {
-        const p = document.createElement("span");
-        p.className = "burst-particle";
-        p.textContent = glyphs[i % glyphs.length];
-        p.style.left = `${cx}px`;
-        p.style.top = `${cy}px`;
-        const angle = (Math.PI * 2 * i) / 8;
-        const dist = 56 + Math.random() * 24;
-        p.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
-        p.style.setProperty("--dy", `${Math.sin(angle) * dist - 18}px`);
-        particleLayer.appendChild(p);
-        setTimeout(() => p.remove(), 760);
-      }
-    }
-
-    setInterval(() => {
-      const item = document.createElement("span");
-      item.className = "float-item";
-      item.textContent = Math.random() > 0.5 ? "🐾" : "✨";
-      item.style.left = `${Math.random() * 92}%`;
-      item.style.fontSize = `${14 + Math.random() * 12}px`;
-      item.style.animationDuration = `${6 + Math.random() * 5}s`;
-      floatingLayer.appendChild(item);
-      setTimeout(() => item.remove(), 11500);
-    }, 1800);
-
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const target = btn.dataset.tab;
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
-        document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === `panel-${target}`));
-      });
-    });
-
-    const praiseTag = document.getElementById("praiseTag");
-    const praiseText = document.getElementById("praiseText");
-    const praiseCountText = document.getElementById("praiseCountText");
-    const praiseBtn = document.getElementById("praiseBtn");
-    const copyPraiseBtn = document.getElementById("copyPraiseBtn");
-
-    function syncDailyCount() {
-      const today = getTodayKey();
-      if (state.date !== today) {
-        state.date = today;
-        state.todayPraiseCount = 0;
-        saveState();
-      }
-      praiseCountText.textContent = `今日已夸夸：${state.todayPraiseCount} 次`;
-    }
-
-    function refillBag() {
-      const indices = PRAISES.map((_, i) => i);
-      for (let i = indices.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [indices[i], indices[j]] = [indices[j], indices[i]];
-      }
-      state.bag = indices;
-    }
-
+    const FOODS=["麻辣烫","牛肉面","螺蛳粉","日式咖喱饭","烤肉拌饭","煎饼果子","番茄肥牛米线","萨莉亚","寿喜烧","黄焖鸡米饭","兰州拉面","重庆小面","猪脚饭","鸡公煲","酸菜鱼","汉堡薯条","寿司拼盘","麻婆豆腐饭","馄饨","烤冷面"];
+    const STORAGE_KEY="cyber_cat_v31_state";
+    const getTodayKey=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
+    let state={date:getTodayKey(),todayPraiseCount:0,bag:[],foods:[...FOODS],lastFood:""};
+    try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||localStorage.getItem("cyber_cat_v3_state")||"null");if(saved&&Array.isArray(saved.foods)&&saved.foods.length){state={...state,...saved,foods:[...new Set(saved.foods)]}}}catch(_){}
+    const saveState=()=>{try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch(_){}};
+    const $=id=>document.getElementById(id);
+    const floatingLayer=$("floatingLayer"),particleLayer=$("particleLayer"),toastEl=$("toast");
+    let toastTimer;
+    function showToast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastEl.classList.remove("show"),1800)}
+    function spawnBurst(el){const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,g=["✨","🐾","💜","🌸"];for(let i=0;i<8;i++){const p=document.createElement("span");p.className="burst-particle";p.textContent=g[i%4];p.style.left=cx+"px";p.style.top=cy+"px";const a=Math.PI*2*i/8,d=56+Math.random()*24;p.style.setProperty("--dx",Math.cos(a)*d+"px");p.style.setProperty("--dy",Math.sin(a)*d-18+"px");particleLayer.appendChild(p);setTimeout(()=>p.remove(),760)}}
+    setInterval(()=>{const item=document.createElement("span");item.className="float-item";item.textContent=Math.random()>.5?"🐾":"✨";item.style.left=Math.random()*92+"%";item.style.fontSize=14+Math.random()*12+"px";item.style.animationDuration=6+Math.random()*5+"s";floatingLayer.appendChild(item);setTimeout(()=>item.remove(),11500)},1800);
+    document.querySelectorAll(".tab-btn").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab-btn").forEach(b=>b.classList.toggle("active",b===btn));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id==="panel-"+btn.dataset.tab))}));
+    function syncDailyCount(){const t=getTodayKey();if(state.date!==t){state.date=t;state.todayPraiseCount=0;saveState()}$("praiseCountText").textContent=`今日已夸夸：${state.todayPraiseCount} 次`}
+    function refillBag(){state.bag=PRAISES.map((_,i)=>i);for(let i=state.bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[state.bag[i],state.bag[j]]=[state.bag[j],state.bag[i]]}}
     syncDailyCount();
-
-    praiseBtn.addEventListener("click", () => {
-      syncDailyCount();
-      if (!state.bag.length) refillBag();
-      const idx = state.bag.pop();
-      state.todayPraiseCount += 1;
-      saveState();
-      praiseTag.textContent = `夸夸 #${idx + 1}`;
-      praiseText.textContent = PRAISES[idx];
-      praiseCountText.textContent = `今日已夸夸：${state.todayPraiseCount} 次`;
-      spawnBurst(praiseBtn);
-    });
-
-    copyPraiseBtn.addEventListener("click", async () => {
-      const text = praiseText.textContent.trim();
-      try {
-        await navigator.clipboard.writeText(text);
-        showToast("已复制到剪贴板～");
-      } catch (_) {
-        showToast("复制失败，可长按上方文字复制");
-      }
-    });
-
-    const foodResult = document.getElementById("foodResult");
-    const spinBtn = document.getElementById("spinBtn");
-    const foodInput = document.getElementById("foodInput");
-    const addFoodBtn = document.getElementById("addFoodBtn");
-
-    spinBtn.addEventListener("click", () => {
-      const pick = state.foods[Math.floor(Math.random() * state.foods.length)];
-      foodResult.textContent = pick;
-      spawnBurst(spinBtn);
-    });
-
-    addFoodBtn.addEventListener("click", () => {
-      const val = foodInput.value.trim();
-      if (!val) return;
-      state.foods.push(val);
-      saveState();
-      foodInput.value = "";
-      foodResult.textContent = val;
-      showToast(`已加入：${val}`);
-    });
+    $("praiseBtn").addEventListener("click",e=>{syncDailyCount();if(!state.bag.length)refillBag();const idx=state.bag.pop();state.todayPraiseCount++;saveState();$("praiseTag").textContent=`夸夸 #${idx+1} / ${PRAISES.length}`;$("praiseText").textContent=PRAISES[idx];syncDailyCount();spawnBurst(e.currentTarget)});
+    $("copyPraiseBtn").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("praiseText").textContent.trim());showToast("已复制到剪贴板～")}catch(_){showToast("复制失败，可长按上方文字复制")}});
+    function renderFoods(){const list=$("foodList");list.innerHTML="";state.foods.forEach(food=>{const chip=document.createElement("span");chip.className="food-chip";const label=document.createElement("span");label.textContent=food;const del=document.createElement("button");del.textContent="×";del.title="删除 "+food;del.setAttribute("aria-label","删除 "+food);del.addEventListener("click",()=>{if(state.foods.length<=1){showToast("至少留一道菜给猫猫抽呀");return}state.foods=state.foods.filter(f=>f!==food);if(state.lastFood===food)state.lastFood="";saveState();renderFoods();showToast("已删除："+food)});chip.append(label,del);list.appendChild(chip)})}
+    renderFoods();
+    $("spinBtn").addEventListener("click",e=>{const pool=state.foods.length>1?state.foods.filter(f=>f!==state.lastFood):state.foods;const pick=pool[Math.floor(Math.random()*pool.length)];state.lastFood=pick;saveState();$("foodResult").textContent=pick;spawnBurst(e.currentTarget)});
+    function addFood(){const val=$("foodInput").value.trim().slice(0,20);if(!val)return;if(state.foods.includes(val)){showToast("这道已经在菜单里啦");$("foodInput").value="";return}state.foods.push(val);saveState();renderFoods();$("foodInput").value="";$("foodResult").textContent=val;state.lastFood=val;saveState();showToast("已加入："+val)}
+    $("addFoodBtn").addEventListener("click",addFood);
+    $("foodInput").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addFood()}});
+    $("resetFoodBtn").addEventListener("click",()=>{state.foods=[...FOODS];state.lastFood="";saveState();renderFoods();$("foodResult").textContent="菜单已恢复默认，点一下抽签吧";showToast("已恢复默认菜单")});
   </script>
 </body>
 </html>
