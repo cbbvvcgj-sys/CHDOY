@@ -13,7 +13,7 @@
   <meta name="twitter:image" content="https://opengraph.githubassets.com/1/cbbvvcgj-sys/CHDOY" />
   <meta name="theme-color" content="#ec4899" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐱</text></svg>" />
-  <title>赛博猫猫夸夸机 & 今天吃什么 v3.3</title>
+  <title>赛博猫猫夸夸机 & 今天吃什么 v3.4</title>
   <style>
     :root{--bg-start:#fdf2f8;--bg-mid:#f5f3ff;--bg-end:#eff6ff;--card-bg:rgba(255,255,255,.9);--text-main:#2e1065;--text-sub:#6b21a8;--accent:#ec4899;--accent-2:#8b5cf6;--border:rgba(236,72,153,.22);--shadow:0 16px 40px rgba(139,92,246,.16)}
     *{box-sizing:border-box;margin:0;padding:0}
@@ -48,13 +48,71 @@
     button:disabled{cursor:not-allowed;opacity:.55}
     .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:rgba(46,16,101,.92);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;opacity:0;transition:all .25s ease;z-index:30;pointer-events:none;max-width:90vw;text-align:center}
     .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+    body{background:linear-gradient(135deg,var(--bg-start),var(--bg-mid),var(--bg-end))}
+    body::before{content:"";position:fixed;inset:0;background:linear-gradient(rgba(139,92,246,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(139,92,246,.07) 1px,transparent 1px);background-size:26px 26px;pointer-events:none;z-index:0}
+    body::after{content:"";position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(236,72,153,.025) 3px 4px);pointer-events:none;z-index:0}
+    .app{border:2px solid transparent;background:linear-gradient(rgba(255,255,255,.94),rgba(255,255,255,.94)) padding-box,linear-gradient(135deg,#ec4899,#8b5cf6,#06b6d4) border-box;box-shadow:0 0 0 1px rgba(236,72,153,.15),0 18px 44px rgba(139,92,246,.28),0 0 28px rgba(236,72,153,.22)}
+    .cat-hero{display:flex;flex-direction:column;align-items:center;margin-bottom:4px}
+    .cat-svg{width:132px;height:112px;filter:drop-shadow(0 8px 14px rgba(236,72,153,.35))}
+    .cat-svg .tail{transform-origin:88px 82px;animation:tailWag 2.4s ease-in-out infinite}
+    .cat-svg .head{transform-origin:60px 58px}
+    .cat-svg .eye{transform-origin:center;transition:transform .12s}
+    .cat-hero.happy .head{animation:headTilt .7s ease}
+    .cat-hero.happy .eye{transform:scaleY(.12)}
+    .cat-hero.happy .tail{animation:tailFast .7s ease}
+    @keyframes tailWag{0%,100%{transform:rotate(0)}50%{transform:rotate(14deg)}}
+    @keyframes tailFast{0%,100%{transform:rotate(0)}25%{transform:rotate(26deg)}60%{transform:rotate(-10deg)}}
+    @keyframes headTilt{0%,100%{transform:rotate(0)}30%{transform:rotate(-7deg) translateY(-2px)}65%{transform:rotate(6deg)}}
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.18em;color:var(--accent-2);text-transform:uppercase}
+    h1{font-size:22px;text-shadow:0 0 12px rgba(236,72,153,.45),0 0 26px rgba(139,92,246,.35)}
+    .box{position:relative;border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,rgba(236,72,153,.55),rgba(6,182,212,.5)) border-box;box-shadow:0 10px 24px rgba(139,92,246,.14)}
+    .box::after{content:"";position:absolute;left:34px;bottom:-9px;border:9px solid transparent;border-top-color:#fff;border-bottom:0;filter:drop-shadow(0 2px 1px rgba(139,92,246,.2))}
+    .result-text{font-size:21px;min-height:64px;display:flex;align-items:center;justify-content:center}
+    .result-text .grad{background:linear-gradient(90deg,#ec4899,#8b5cf6,#06b6d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .caret::after{content:"▌";color:var(--accent);animation:blink .7s steps(1) infinite}
+    @keyframes blink{50%{opacity:0}}
+    button.primary{animation:breathe 2.2s ease-in-out infinite;transition:transform .12s,filter .12s}
+    button.primary:hover{filter:brightness(1.1)}
+    button.primary:active{transform:scale(.96)}
+    button.primary:disabled{animation:none}
+    @keyframes breathe{0%,100%{box-shadow:0 6px 18px rgba(236,72,153,.35)}50%{box-shadow:0 6px 28px rgba(139,92,246,.6),0 0 18px rgba(236,72,153,.45)}}
+    .slot{animation:slotShake .09s linear infinite}
+    @keyframes slotShake{0%{transform:translateY(-2px)}50%{transform:translateY(2px)}100%{transform:translateY(-1px)}}
+    .pop{animation:popIn .45s cubic-bezier(.22,1.4,.36,1)}
+    @keyframes popIn{0%{transform:scale(.8);opacity:.4}100%{transform:scale(1);opacity:1}}
+    .footer{margin-top:22px;display:grid;gap:10px}
+    .fortune,.howto{background:linear-gradient(135deg,rgba(253,242,248,.95),rgba(239,246,255,.95));border:1px dashed rgba(139,92,246,.4);border-radius:16px;padding:12px 14px;font-size:13px;line-height:1.6;color:var(--text-main)}
+    .fortune b,.howto b{color:var(--accent)}
+    .paws{text-align:center;font-size:18px;letter-spacing:10px;opacity:.75}
+    .custom-note{text-align:center;font-size:12px;color:var(--text-sub)}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
   </style>
 </head>
 <body>
   <div class="floating-layer" id="floatingLayer"></div>
   <div class="particle-layer" id="particleLayer"></div>
   <main class="app">
-    <h1>赛博猫猫夸夸机 & 今天吃什么 v3.3</h1>
+    <div class="cat-hero" id="catHero" aria-hidden="true">
+      <svg class="cat-svg" viewBox="0 0 120 105" xmlns="http://www.w3.org/2000/svg">
+        <path class="tail" d="M88 82 Q112 78 106 52" fill="none" stroke="#f59e0b" stroke-width="9" stroke-linecap="round"/>
+        <g class="head">
+          <polygon points="28,38 20,10 48,24" fill="#fb923c"/><polygon points="92,38 100,10 72,24" fill="#fb923c"/>
+          <polygon points="30,32 26,17 42,25" fill="#fbcfe8"/><polygon points="90,32 94,17 78,25" fill="#fbcfe8"/>
+          <ellipse cx="60" cy="58" rx="38" ry="34" fill="#fdba74"/>
+          <ellipse cx="60" cy="68" rx="20" ry="15" fill="#fff7ed"/>
+          <circle class="eye" cx="45" cy="54" r="5" fill="#2e1065"/><circle class="eye" cx="75" cy="54" r="5" fill="#2e1065"/>
+          <circle cx="46.5" cy="52" r="1.6" fill="#fff"/><circle cx="76.5" cy="52" r="1.6" fill="#fff"/>
+          <polygon points="56,64 64,64 60,69" fill="#ec4899"/>
+          <path d="M60 69 Q54 75 48 71 M60 69 Q66 75 72 71" fill="none" stroke="#9a3412" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="34" cy="66" r="6" fill="#f9a8d4" opacity=".7"/><circle cx="86" cy="66" r="6" fill="#f9a8d4" opacity=".7"/>
+          <path d="M14 58 L32 62 M16 72 L32 68 M106 58 L88 62 M104 72 L88 68" stroke="#d6d3d1" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <text x="88" y="24" font-size="15">✨</text>
+      </svg>
+      <div class="mono">CYBER CAT v3.4 // ONLINE</div>
+    </div>
+    <h1>赛博猫猫夸夸机 & 今天吃什么 v3.4</h1>
     <p class="subtitle">喵～先吸一口电子猫薄荷，再决定今天吃啥</p>
     <div class="tabs" role="tablist">
       <button class="tab-btn active" data-tab="praise" role="tab" id="tab-praise" aria-selected="true" aria-controls="panel-praise">夸夸机</button>
@@ -71,6 +129,12 @@
       <div class="add-row"><input id="foodInput" type="text" maxlength="20" placeholder="加一道你想吃的，比如：寿喜烧" /><button class="ghost" id="addFoodBtn">添加</button></div>
       <div class="food-list" id="foodList"></div>
     </section>
+    <footer class="footer">
+      <div class="fortune">🔮 <b>今日猫猫运势</b>：<span id="fortuneText"></span></div>
+      <div class="howto">🐾 <b>玩法</b>：点「夸夸我」收获一句专属夸夸；切到「吃什么」抽签决定今天吃啥，菜单还能自己加菜删菜。</div>
+      <div class="paws">🐾🐾🐾</div>
+      <p class="custom-note">想要同款小网页？定制同款 9.9 起，手机打开就能看</p>
+    </footer>
   </main>
   <div class="toast" id="toast"></div>
   <script>
@@ -88,7 +152,7 @@
     const STORAGE_KEY="cyber_cat_v33_state";
     const getTodayKey=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
     let state={date:getTodayKey(),todayPraiseCount:0,bag:[],foods:[...FOODS],lastFood:""};
-    try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||localStorage.getItem("cyber_cat_v32_state")||localStorage.getItem("cyber_cat_v31_state")||localStorage.getItem("cyber_cat_v3_state")||"null");if(saved&&Array.isArray(saved.foods)&&saved.foods.length){state={...state,...saved,foods:[...new Set(saved.foods)].slice(0,50)};if(state.date!==getTodayKey()||!Number.isFinite(state.todayPraiseCount)){state.date=getTodayKey();state.todayPraiseCount=0}}}catch(_){}
+    try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||localStorage.getItem("cyber_cat_v33_state")||localStorage.getItem("cyber_cat_v32_state")||localStorage.getItem("cyber_cat_v31_state")||localStorage.getItem("cyber_cat_v3_state")||"null");if(saved&&Array.isArray(saved.foods)&&saved.foods.length){state={...state,...saved,foods:[...new Set(saved.foods)].slice(0,50)};if(state.date!==getTodayKey()||!Number.isFinite(state.todayPraiseCount)){state.date=getTodayKey();state.todayPraiseCount=0}}}catch(_){}
     const saveState=()=>{try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch(_){}};
     const $=id=>document.getElementById(id);
     const floatingLayer=$("floatingLayer"),particleLayer=$("particleLayer"),toastEl=$("toast");
@@ -101,12 +165,18 @@
     function syncDailyCount(){const t=getTodayKey();if(state.date!==t){state.date=t;state.todayPraiseCount=0;saveState()}$("praiseCountText").textContent=`今日已夸夸：${state.todayPraiseCount} 次`}
     function refillBag(){state.bag=PRAISES.map((_,i)=>i);for(let i=state.bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[state.bag[i],state.bag[j]]=[state.bag[j],state.bag[i]]}}
     syncDailyCount();
+    const FORTUNES=["好运爆棚，适合大胆表白和点贵的那道菜","宜摸鱼，忌加班，猫猫批准你早点休息","财运小涨，适合把购物车清一清","桃花朵朵开，出门记得打扮一下","宜吃辣，辣度越高运气越旺","平平淡淡才是真，适合宅家撸猫","灵感爆棚，适合把想法写下来","宜早睡，明天会有好消息"];
+    (()=>{const d=new Date();const seed=d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate();$("fortuneText").textContent=FORTUNES[seed%FORTUNES.length]})();
+    let typeTimer;
+    function typewrite(el,text){clearInterval(typeTimer);el.classList.add("caret");let i=0;el.textContent="";typeTimer=setInterval(()=>{i++;el.textContent=text.slice(0,i);if(i>=text.length){clearInterval(typeTimer);el.classList.remove("caret");el.innerHTML="";const sp=document.createElement("span");sp.className="grad";sp.textContent=text;el.appendChild(sp)}},38)}
+    function catHappy(){const h=$("catHero");h.classList.remove("happy");void h.offsetWidth;h.classList.add("happy");setTimeout(()=>h.classList.remove("happy"),750)}
     let currentPraise="";
-    $("praiseBtn").addEventListener("click",e=>{syncDailyCount();if(!state.bag.length)refillBag();const idx=state.bag.pop();state.todayPraiseCount++;saveState();currentPraise=PRAISES[idx];$("praiseTag").textContent=`今天的第 ${state.todayPraiseCount} 句`;$("praiseText").textContent=currentPraise;$("copyPraiseBtn").disabled=false;syncDailyCount();buzz(15);spawnBurst(e.currentTarget)});
+    $("praiseBtn").addEventListener("click",e=>{syncDailyCount();if(!state.bag.length)refillBag();const idx=state.bag.pop();state.todayPraiseCount++;saveState();currentPraise=PRAISES[idx];$("praiseTag").textContent=`今天的第 ${state.todayPraiseCount} 句`;typewrite($("praiseText"),currentPraise);catHappy();$("copyPraiseBtn").disabled=false;syncDailyCount();buzz(15);spawnBurst(e.currentTarget)});
     $("copyPraiseBtn").addEventListener("click",async()=>{if(!currentPraise){showToast("先点一下夸夸我，再复制呀");return}try{if(!navigator.clipboard||!navigator.clipboard.writeText)throw new Error("no clipboard");await navigator.clipboard.writeText(currentPraise);showToast("已复制到剪贴板～")}catch(_){try{const ta=document.createElement("textarea");ta.value=currentPraise;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,ta.value.length);const ok=document.execCommand("copy");ta.remove();showToast(ok?"已复制到剪贴板～":"复制失败，可长按上方文字复制")}catch(__){showToast("复制失败，可长按上方文字复制")}}});
-    function renderFoods(){const list=$("foodList");list.innerHTML="";state.foods.forEach(food=>{const chip=document.createElement("span");chip.className="food-chip";const label=document.createElement("span");label.textContent=food;const del=document.createElement("button");del.textContent="×";del.title="删除 "+food;del.setAttribute("aria-label","删除 "+food);del.addEventListener("click",()=>{if(state.foods.length<=1){showToast("至少留一道菜给猫猫抽呀");return}state.foods=state.foods.filter(f=>f!==food);if(state.lastFood===food)state.lastFood="";saveState();renderFoods();showToast("已删除："+food)});chip.append(label,del);list.appendChild(chip)})}
+    function foodEmoji(f){if(/面|粉|馄饨|米线/.test(f))return "🍜";if(/饭|盖饭/.test(f))return "🍚";if(/寿司|寿喜/.test(f))return "🍣";if(/汉堡|薯条/.test(f))return "🍔";if(/鱼/.test(f))return "🐟";if(/鸡/.test(f))return "🍗";if(/肉|烤/.test(f))return "🍖";if(/麻辣|小面|豆腐/.test(f))return "🌶️";if(/饼/.test(f))return "🫓";if(/咖喱/.test(f))return "🍛";return "🍽️"}
+    function renderFoods(){const list=$("foodList");list.innerHTML="";state.foods.forEach(food=>{const chip=document.createElement("span");chip.className="food-chip";const label=document.createElement("span");label.textContent=foodEmoji(food)+" "+food;const del=document.createElement("button");del.textContent="×";del.title="删除 "+food;del.setAttribute("aria-label","删除 "+food);del.addEventListener("click",()=>{if(state.foods.length<=1){showToast("至少留一道菜给猫猫抽呀");return}state.foods=state.foods.filter(f=>f!==food);if(state.lastFood===food)state.lastFood="";saveState();renderFoods();showToast("已删除："+food)});chip.append(label,del);list.appendChild(chip)})}
     renderFoods();
-    $("spinBtn").addEventListener("click",e=>{const btn=e.currentTarget;if(btn.disabled)return;btn.disabled=true;btn.style.opacity=".6";const pool=state.foods.length>1?state.foods.filter(f=>f!==state.lastFood):state.foods;const pick=pool[Math.floor(Math.random()*pool.length)];let ticks=0;const roller=setInterval(()=>{$("foodResult").textContent=state.foods[Math.floor(Math.random()*state.foods.length)];if(++ticks>=8){clearInterval(roller);state.lastFood=pick;saveState();$("foodResult").textContent=pick;btn.disabled=false;btn.style.opacity="";buzz([10,40,20]);spawnBurst(btn)}},70)});
+    $("spinBtn").addEventListener("click",e=>{const btn=e.currentTarget;if(btn.disabled)return;btn.disabled=true;btn.style.opacity=".6";const pool=state.foods.length>1?state.foods.filter(f=>f!==state.lastFood):state.foods;const pick=pool[Math.floor(Math.random()*pool.length)];let ticks=0;$("foodResult").classList.remove("pop");$("foodResult").classList.add("slot");const roller=setInterval(()=>{const f=state.foods[Math.floor(Math.random()*state.foods.length)];$("foodResult").textContent=foodEmoji(f)+" "+f;if(++ticks>=14){clearInterval(roller);state.lastFood=pick;saveState();$("foodResult").classList.remove("slot");$("foodResult").textContent=foodEmoji(pick)+" "+pick;$("foodResult").classList.add("pop");catHappy();btn.disabled=false;btn.style.opacity="";buzz([10,40,20]);spawnBurst(btn)}},65)});
     function addFood(){const val=$("foodInput").value.trim().slice(0,20);if(!val)return;if(state.foods.some(f=>f.toLowerCase()===val.toLowerCase())){showToast("这道已经在菜单里啦");$("foodInput").value="";return}if(state.foods.length>=50){showToast("菜单最多 50 道，先删掉几道再加吧");return}state.foods.push(val);saveState();renderFoods();$("foodInput").value="";showToast("已加入："+val)}
     $("addFoodBtn").addEventListener("click",addFood);
     $("foodInput").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addFood()}});
