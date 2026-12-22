@@ -7,8 +7,13 @@
   <meta property="og:title" content="赛博猫猫夸夸机 & 今天吃什么" />
   <meta property="og:description" content="点一下被猫猫夸夸，再帮你决定今天吃啥。手机打开就能玩。" />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://cbbvvcgj-sys.github.io/CHDOY/" />
+  <meta property="og:image" content="https://opengraph.githubassets.com/1/cbbvvcgj-sys/CHDOY" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://opengraph.githubassets.com/1/cbbvvcgj-sys/CHDOY" />
+  <meta name="theme-color" content="#ec4899" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐱</text></svg>" />
-  <title>赛博猫猫夸夸机 & 今天吃什么 v3.1</title>
+  <title>赛博猫猫夸夸机 & 今天吃什么 v3.2</title>
   <style>
     :root{--bg-start:#fdf2f8;--bg-mid:#f5f3ff;--bg-end:#eff6ff;--card-bg:rgba(255,255,255,.9);--text-main:#2e1065;--text-sub:#6b21a8;--accent:#ec4899;--accent-2:#8b5cf6;--border:rgba(236,72,153,.22);--shadow:0 16px 40px rgba(139,92,246,.16)}
     *{box-sizing:border-box;margin:0;padding:0}
@@ -47,7 +52,7 @@
   <div class="floating-layer" id="floatingLayer"></div>
   <div class="particle-layer" id="particleLayer"></div>
   <main class="app">
-    <h1>赛博猫猫夸夸机 & 今天吃什么 v3.1</h1>
+    <h1>赛博猫猫夸夸机 & 今天吃什么 v3.2</h1>
     <p class="subtitle">喵～先吸一口电子猫薄荷，再决定今天吃啥</p>
     <div class="tabs">
       <button class="tab-btn active" data-tab="praise">夸夸机</button>
@@ -78,14 +83,15 @@
       "今天也要相信，你比自己以为的更能打。","摸摸头，你已经做得很好了喵～"
     ];
     const FOODS=["麻辣烫","牛肉面","螺蛳粉","日式咖喱饭","烤肉拌饭","煎饼果子","番茄肥牛米线","萨莉亚","寿喜烧","黄焖鸡米饭","兰州拉面","重庆小面","猪脚饭","鸡公煲","酸菜鱼","汉堡薯条","寿司拼盘","麻婆豆腐饭","馄饨","烤冷面"];
-    const STORAGE_KEY="cyber_cat_v31_state";
+    const STORAGE_KEY="cyber_cat_v32_state";
     const getTodayKey=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
     let state={date:getTodayKey(),todayPraiseCount:0,bag:[],foods:[...FOODS],lastFood:""};
-    try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||localStorage.getItem("cyber_cat_v3_state")||"null");if(saved&&Array.isArray(saved.foods)&&saved.foods.length){state={...state,...saved,foods:[...new Set(saved.foods)]}}}catch(_){}
+    try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||localStorage.getItem("cyber_cat_v31_state")||localStorage.getItem("cyber_cat_v3_state")||"null");if(saved&&Array.isArray(saved.foods)&&saved.foods.length){state={...state,...saved,foods:[...new Set(saved.foods)]};if(state.date!==getTodayKey()||!Number.isFinite(state.todayPraiseCount)){state.date=getTodayKey();state.todayPraiseCount=0}}}catch(_){}
     const saveState=()=>{try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch(_){}};
     const $=id=>document.getElementById(id);
     const floatingLayer=$("floatingLayer"),particleLayer=$("particleLayer"),toastEl=$("toast");
     let toastTimer;
+    function buzz(ms){try{if(navigator.vibrate)navigator.vibrate(ms)}catch(_){}}
     function showToast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastEl.classList.remove("show"),1800)}
     function spawnBurst(el){const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,g=["✨","🐾","💜","🌸"];for(let i=0;i<8;i++){const p=document.createElement("span");p.className="burst-particle";p.textContent=g[i%4];p.style.left=cx+"px";p.style.top=cy+"px";const a=Math.PI*2*i/8,d=56+Math.random()*24;p.style.setProperty("--dx",Math.cos(a)*d+"px");p.style.setProperty("--dy",Math.sin(a)*d-18+"px");particleLayer.appendChild(p);setTimeout(()=>p.remove(),760)}}
     setInterval(()=>{const item=document.createElement("span");item.className="float-item";item.textContent=Math.random()>.5?"🐾":"✨";item.style.left=Math.random()*92+"%";item.style.fontSize=14+Math.random()*12+"px";item.style.animationDuration=6+Math.random()*5+"s";floatingLayer.appendChild(item);setTimeout(()=>item.remove(),11500)},1800);
@@ -93,11 +99,11 @@
     function syncDailyCount(){const t=getTodayKey();if(state.date!==t){state.date=t;state.todayPraiseCount=0;saveState()}$("praiseCountText").textContent=`今日已夸夸：${state.todayPraiseCount} 次`}
     function refillBag(){state.bag=PRAISES.map((_,i)=>i);for(let i=state.bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[state.bag[i],state.bag[j]]=[state.bag[j],state.bag[i]]}}
     syncDailyCount();
-    $("praiseBtn").addEventListener("click",e=>{syncDailyCount();if(!state.bag.length)refillBag();const idx=state.bag.pop();state.todayPraiseCount++;saveState();$("praiseTag").textContent=`夸夸 #${idx+1} / ${PRAISES.length}`;$("praiseText").textContent=PRAISES[idx];syncDailyCount();spawnBurst(e.currentTarget)});
+    $("praiseBtn").addEventListener("click",e=>{syncDailyCount();if(!state.bag.length)refillBag();const idx=state.bag.pop();state.todayPraiseCount++;saveState();$("praiseTag").textContent=`夸夸 #${idx+1} / ${PRAISES.length}`;$("praiseText").textContent=PRAISES[idx];syncDailyCount();buzz(15);spawnBurst(e.currentTarget)});
     $("copyPraiseBtn").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("praiseText").textContent.trim());showToast("已复制到剪贴板～")}catch(_){showToast("复制失败，可长按上方文字复制")}});
     function renderFoods(){const list=$("foodList");list.innerHTML="";state.foods.forEach(food=>{const chip=document.createElement("span");chip.className="food-chip";const label=document.createElement("span");label.textContent=food;const del=document.createElement("button");del.textContent="×";del.title="删除 "+food;del.setAttribute("aria-label","删除 "+food);del.addEventListener("click",()=>{if(state.foods.length<=1){showToast("至少留一道菜给猫猫抽呀");return}state.foods=state.foods.filter(f=>f!==food);if(state.lastFood===food)state.lastFood="";saveState();renderFoods();showToast("已删除："+food)});chip.append(label,del);list.appendChild(chip)})}
     renderFoods();
-    $("spinBtn").addEventListener("click",e=>{const pool=state.foods.length>1?state.foods.filter(f=>f!==state.lastFood):state.foods;const pick=pool[Math.floor(Math.random()*pool.length)];state.lastFood=pick;saveState();$("foodResult").textContent=pick;spawnBurst(e.currentTarget)});
+    $("spinBtn").addEventListener("click",e=>{const btn=e.currentTarget;if(btn.disabled)return;btn.disabled=true;btn.style.opacity=".6";const pool=state.foods.length>1?state.foods.filter(f=>f!==state.lastFood):state.foods;const pick=pool[Math.floor(Math.random()*pool.length)];let ticks=0;const roller=setInterval(()=>{$("foodResult").textContent=state.foods[Math.floor(Math.random()*state.foods.length)];if(++ticks>=8){clearInterval(roller);state.lastFood=pick;saveState();$("foodResult").textContent=pick;btn.disabled=false;btn.style.opacity="";buzz([10,40,20]);spawnBurst(btn)}},70)});
     function addFood(){const val=$("foodInput").value.trim().slice(0,20);if(!val)return;if(state.foods.includes(val)){showToast("这道已经在菜单里啦");$("foodInput").value="";return}state.foods.push(val);saveState();renderFoods();$("foodInput").value="";$("foodResult").textContent=val;state.lastFood=val;saveState();showToast("已加入："+val)}
     $("addFoodBtn").addEventListener("click",addFood);
     $("foodInput").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addFood()}});
