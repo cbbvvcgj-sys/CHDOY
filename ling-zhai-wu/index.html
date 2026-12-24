@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="整活小网页：点开领取你的专属份额，纯属娱乐。">
+<title>专属份额领取处</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100dvh;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:
+      radial-gradient(90% 60% at 50% -10%,rgba(255,90,60,.35),transparent 60%),
+      radial-gradient(120% 90% at 50% 0%,#4a1016 0%,#20060a 55%,#0d0204 100%);
+    color:#fff7e8;display:flex;align-items:flex-start;justify-content:center;
+    padding:22px 14px 36px;
+  }
+  .wrap{width:min(440px,100%)}
+  .topbar{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#ffd98a;letter-spacing:.18em;margin:0 4px 12px}
+  .topbar .live{display:flex;align-items:center;gap:6px;letter-spacing:0}
+  .dot{width:8px;height:8px;border-radius:50%;background:#ff5a3c;box-shadow:0 0 10px #ff5a3c;animation:blink 1.2s infinite}
+  @keyframes blink{50%{opacity:.25}}
+  .card{
+    background:linear-gradient(165deg,rgba(255,215,130,.16),rgba(255,255,255,.05) 42%,rgba(0,0,0,.28));
+    border:1px solid rgba(255,205,110,.5);border-radius:26px;
+    padding:28px 20px 22px;text-align:center;position:relative;overflow:hidden;
+    box-shadow:0 28px 64px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.2),inset 0 -18px 34px rgba(0,0,0,.28);
+  }
+  .card::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 18px,rgba(255,215,130,.05) 18px 19px);pointer-events:none}
+  .card::after{content:"";position:absolute;inset:8px;border:1px solid rgba(255,217,138,.22);border-radius:19px;pointer-events:none}
+  .seal{width:78px;height:78px;margin:4px auto 14px;border-radius:50%;display:grid;place-items:center;font-size:36px;
+    background:radial-gradient(circle at 35% 28%,#fff0b8,#e8a33d 58%,#a85d0d);
+    box-shadow:0 12px 28px rgba(232,163,61,.5),inset 0 -6px 12px rgba(120,60,0,.45),inset 0 4px 8px rgba(255,255,255,.55);
+    animation:float 3s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-5px)}}
+  .kicker{letter-spacing:.4em;font-size:12px;color:#ffd98a;margin:0 0 8px;text-indent:.4em}
+  h1{font-size:28px;line-height:1.32;margin:0 0 10px;font-weight:900;text-shadow:0 3px 14px rgba(0,0,0,.45)}
+  .sub{color:#f3ddba;font-size:15px;line-height:1.75;margin:0 0 18px}
+  .amount{font-size:48px;font-weight:900;letter-spacing:.01em;margin:6px 0 2px;font-variant-numeric:tabular-nums;
+    background:linear-gradient(180deg,#fff6cc,#ffb340 70%,#e07f12);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 4px 10px rgba(255,150,40,.28))}
+  .amount.neg{background:linear-gradient(180deg,#ffe0d2,#ff5a3c 72%,#c72c12);-webkit-background-clip:text;background-clip:text}
+  .unit{color:#ffd98a;font-size:13px;margin-bottom:16px;letter-spacing:.12em}
+  .counter{display:flex;justify-content:center;gap:10px;margin:0 0 18px;flex-wrap:wrap}
+  .counter .box{background:rgba(0,0,0,.32);border:1px solid rgba(255,217,138,.35);border-radius:14px;padding:9px 14px;min-width:118px}
+  .counter .num{font-size:19px;font-weight:900;color:#ffe9a8;font-variant-numeric:tabular-nums}
+  .counter .lab{font-size:11px;color:rgba(255,240,214,.7);margin-top:2px;letter-spacing:.14em}
+  button{appearance:none;border:0;cursor:pointer;width:100%;padding:16px 18px;border-radius:999px;
+    font-size:17px;font-weight:900;color:#3a1c00;letter-spacing:.06em;
+    background:linear-gradient(180deg,#fff0b8,#ffb340 60%,#f08c14);
+    box-shadow:0 14px 30px rgba(255,150,40,.4),inset 0 1px 0 #fffbe8,inset 0 -3px 0 rgba(150,80,0,.35);
+    transition:transform .12s ease}
+  button:active{transform:scale(.97)}
+  button.ghost{background:rgba(255,255,255,.09);color:#ffe9c4;border:1px solid rgba(255,217,138,.5);box-shadow:none;margin-top:10px;font-size:15px;padding:13px 18px}
+  .fine{font-size:11.5px;color:rgba(255,240,214,.6);line-height:1.75;margin:16px 2px 0;text-align:left}
+  .screen{display:none;position:relative;z-index:1}
+  .screen.on{display:block;animation:pop .45s cubic-bezier(.2,1.35,.4,1)}
+  @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+  .spinner{width:90px;height:90px;margin:20px auto;border-radius:50%;
+    border:6px solid rgba(255,217,138,.2);border-top-color:#ffb340;border-right-color:#ff5a3c;
+    animation:spin .8s linear infinite;display:grid;place-items:center;font-size:32px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .steps{text-align:left;margin:18px auto 6px;max-width:310px;font-size:15px;line-height:2.15;color:#f3ddba;padding-left:8px;list-style:none}
+  .steps li{opacity:.3;transition:opacity .3s,transform .3s;transform:translateX(4px)}
+  .steps li::before{content:"○ "}
+  .steps li.done{opacity:1;transform:none}
+  .steps li.done::before{content:"✅ "}
+  /* 凭证 */
+  .voucher{margin:18px 0 6px;background:linear-gradient(180deg,#fffaf0,#ffefd2);color:#4a2405;border-radius:18px;
+    padding:18px 16px 14px;text-align:left;position:relative;overflow:hidden;
+    box-shadow:0 16px 36px rgba(0,0,0,.45),inset 0 0 0 1px rgba(180,110,20,.25)}
+  .voucher::before,.voucher::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:#2a080d;top:54%}
+  .voucher::before{left:-11px}.voucher::after{right:-11px}
+  .v-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1.5px dashed rgba(160,95,15,.45);padding-bottom:10px}
+  .v-title{font-size:17px;font-weight:900;letter-spacing:.1em}
+  .v-sub{font-size:11px;color:#9a6a2a;margin-top:3px;letter-spacing:.16em}
+  .stamp{flex:none;width:64px;height:64px;border:2.5px solid #c72c12;border-radius:50%;color:#c72c12;
+    display:grid;place-items:center;font-size:13px;font-weight:900;letter-spacing:.2em;text-indent:.2em;
+    transform:rotate(-14deg);opacity:.88;background:rgba(199,44,18,.06)}
+  .rows{margin:6px 0 2px}
+  .row{display:flex;justify-content:space-between;gap:14px;padding:8.5px 0;border-bottom:1px dotted rgba(160,95,15,.32);font-size:14px}
+  .row span{color:#7a5320}
+  .row b{color:#3d1e02;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+  .row.total b{color:#c72c12;font-size:16px}
+  .barcode{height:42px;margin:12px 2px 4px;border-radius:4px;
+    background:repeating-linear-gradient(90deg,#2b1503 0 2px,transparent 2px 5px,#2b1503 5px 8px,transparent 8px 10px,#2b1503 10px 11px,transparent 11px 15px)}
+  .v-code{text-align:center;font-size:11px;letter-spacing:.32em;text-indent:.32em;color:#9a6a2a;font-variant-numeric:tabular-nums}
+  /* 债务构成 */
+  .breakdown{margin:16px 0 4px;text-align:left}
+  .breakdown h2{font-size:15px;letter-spacing:.24em;color:#ffd98a;margin:0 0 12px;text-align:center;text-indent:.24em}
+  .bar-row{margin-bottom:11px;font-size:13px}
+  .bar-top{display:flex;justify-content:space-between;margin-bottom:5px;color:#f3ddba}
+  .bar-top b{color:#ffe9a8;font-variant-numeric:tabular-nums}
+  .bar{height:10px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ffb340,#ff5a3c);transition:width 1s cubic-bezier(.2,.9,.3,1)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 4px}
+  .cell{background:rgba(0,0,0,.3);border:1px solid rgba(255,217,138,.32);border-radius:14px;padding:11px 8px}
+  .cell .v{font-size:17px;font-weight:900;color:#ffe9a8;font-variant-numeric:tabular-nums}
+  .cell .k{font-size:11px;color:rgba(255,240,214,.68);margin-top:3px;letter-spacing:.16em}
+  .toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);background:rgba(20,8,4,.94);color:#ffe9c4;
+    border:1px solid rgba(255,217,138,.55);padding:11px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:9;white-space:nowrap}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .confetti{position:fixed;top:-12px;width:9px;height:14px;z-index:8;pointer-events:none;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110dvh) rotate(720deg);opacity:.15}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><span>份额领取服务台</span><span class="live"><i class="dot"></i><span id="liveCount">—</span> 人正在领取</span></div>
+  <main class="card">
+    <!-- 第一步：领取 -->
+    <section class="screen on" id="s1">
+      <div class="seal">🎁</div>
+      <p class="kicker">限 时 福 利</p>
+      <h1>你的专属份额<br>已到账待领取</h1>
+      <p class="sub">系统检测到你有一份「时代红利」份额<br>尚未领取，过期自动作废</p>
+      <div class="amount">¥ ? ? ?</div>
+      <div class="unit">金 额 保 密 · 领 取 后 揭 晓</div>
+      <div class="counter">
+        <div class="box"><div class="num" id="claimedCount">—</div><div class="lab">已领取人数</div></div>
+        <div class="box"><div class="num" id="remainCount">—</div><div class="lab">剩余名额</div></div>
+      </div>
+      <button id="claimBtn" type="button">立即领取</button>
+      <p class="fine">点击领取即视为自愿参与。本页面为整活娱乐，无任何真实发放；计数器为页面模拟效果。</p>
+    </section>
+
+    <!-- 第二步：核验 -->
+    <section class="screen" id="s2">
+      <p class="kicker">身 份 核 验</p>
+      <h1>正在确认你的资格…</h1>
+      <div class="spinner">🔍</div>
+      <ol class="steps" id="steps">
+        <li>核验户籍所在地</li>
+        <li>确认常住人口身份</li>
+        <li>匹配平摊资格</li>
+        <li>分配领取机口与排队号</li>
+        <li>计算你的专属份额</li>
+      </ol>
+      <p class="fine" style="text-align:center">请勿关闭页面，好事马上发生</p>
+    </section>
+
+    <!-- 第三步：结果 -->
+    <section class="screen" id="s3">
+      <div class="seal">🧧</div>
+      <p class="kicker">领 取 成 功</p>
+      <h1>恭喜你，领到了<br>恒大债务一份</h1>
+      <div class="amount neg">-¥1,731</div>
+      <div class="unit">你 的 专 属 平 摊 份 额 · 已 自 动 记 账</div>
+
+      <div class="voucher" id="voucher">
+        <div class="v-head">
+          <div>
+            <div class="v-title">份额领取凭证</div>
+            <div class="v-sub">整活娱乐 · 截图留念专用</div>
+          </div>
+          <div class="stamp">已领取</div>
+        </div>
+        <div class="rows">
+          <div class="row"><span>恒大总负债（2022 年末）</span><b>约 2.44 万亿元</b></div>
+          <div class="row"><span>平摊人数</span><b>约 14.08 亿人</b></div>
+          <div class="row total"><span>人均份额</span><b>-¥1,731</b></div>
+          <div class="row"><span>你是第几位领取者</span><b id="myRank">—</b></div>
+          <div class="row"><span>领取机口</span><b id="machineNo">—</b></div>
+          <div class="row"><span>排队号</span><b id="queueNo">—</b></div>
+          <div class="row"><span>核验编号</span><b id="verifyNo">—</b></div>
+          <div class="row"><span>领取时间</span><b id="claimTime">—</b></div>
+          <div class="row"><span>到账方式</span><b>精神到账</b></div>
+          <div class="row"><span>还款期限</span><b>下辈子再说</b></div>
+        </div>
+        <div class="barcode"></div>
+        <div class="v-code" id="vCode">HD-0000-0000</div>
+      </div>
+
+      <div class="breakdown">
+        <h2>你 这 1,731 元 欠 的 是 什 么</h2>
+        <div class="bar-row"><div class="bar-top"><span>合同负债（收了钱没交房）</span><b>-¥502 · 29%</b></div><div class="bar"><i data-w="29"></i></div></div>
+        <div class="bar-row"><div class="bar-top"><span>借款（银行与债券）</span><b>-¥433 · 25%</b></div><div class="bar"><i data-w="25"></i></div></div>
+        <div class="bar-row"><div class="bar-top"><span>应付账款（欠工程款等）</span><b>-¥398 · 23%</b></div><div class="bar"><i data-w="23"></i></div></div>
+        <div class="bar-row"><div class="bar-top"><span>其他负债</span><b>-¥398 · 23%</b></div><div class="bar"><i data-w="23"></i></div></div>
+      </div>
+
+      <div class="grid">
+        <div class="cell"><div class="v" id="totalClaimed">—</div><div class="k">累计领取人数</div></div>
+        <div class="cell"><div class="v" id="totalAmount">—</div><div class="k">累计已平摊金额</div></div>
+      </div>
+
+      <p class="sub" style="margin-top:16px">别人家的孩子领股票<br>我们领的是「共同富裕 · 负债版」</p>
+      <button id="copyBtn" type="button">复制文案，发给朋友一起领</button>
+      <button class="ghost" id="againBtn" type="button">不服，再领一次</button>
+      <p class="fine">数据说明：恒大 2022 年末总负债约 2.44 万亿元、全国人口约 14.08 亿，均为公开报道口径，人均约 1,731 元为粗略平摊估算；债务构成比例为按公开财报结构做的估算拆分，仅供整活展示。领取人数、机口、排队号、核验编号均为页面随机模拟。本页面纯属整活娱乐，不构成任何真实债权债务关系。</p>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast">已复制，去粘贴分享吧</div>
+
+<script>
+(function(){
+  var screens={s1:document.getElementById('s1'),s2:document.getElementById('s2'),s3:document.getElementById('s3')};
+  var toast=document.getElementById('toast');
+  function fmt(n){return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+  function show(id){Object.keys(screens).forEach(function(k){screens[k].classList.toggle('on',k===id);});window.scrollTo(0,0);}
+  function buzz(p){try{if(navigator.vibrate)navigator.vibrate(p);}catch(e){}}
+  function pad(n,l){n=''+n;while(n.length<l)n='0'+n;return n;}
+
+  /* 模拟领取人数：以当天时间为种子打底，随后随机递增 */
+  var now=new Date();
+  var seed=(now.getFullYear()*372+(now.getMonth()+1)*31+now.getDate())%9973;
+  var claimed=128000000+seed*13741+(now.getHours()*3600+now.getMinutes()*60+now.getSeconds())*3;
+  var TOTAL=1408000000;
+  function renderCounts(){
+    document.getElementById('claimedCount').textContent=fmt(claimed);
+    document.getElementById('remainCount').textContent=fmt(TOTAL-claimed);
+    document.getElementById('liveCount').textContent=fmt(3200+Math.floor(Math.random()*2600));
+  }
+  renderCounts();
+  setInterval(function(){claimed+=Math.floor(1+Math.random()*9);renderCounts();},1400);
+
+  function confetti(){
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var colors=['#ffb340','#ff5a3c','#ffe9a8','#e8a33d','#fff3c4'];
+    for(var i=0;i<48;i++){
+      var d=document.createElement('div');d.className='confetti';
+      d.style.left=(Math.random()*100)+'vw';
+      d.style.background=colors[i%colors.length];
+      d.style.animationDuration=(1.6+Math.random()*1.6)+'s';
+      d.style.animationDelay=(Math.random()*.5)+'s';
+      d.style.borderRadius=Math.random()>.5?'50%':'2px';
+      document.body.appendChild(d);
+      (function(el){setTimeout(function(){el.remove();},3800);})(d);
+    }
+  }
+
+  function fillVoucher(){
+    claimed+=1;renderCounts();
+    var t=new Date();
+    var machine='自助机口 A-'+pad(1+Math.floor(Math.random()*24),2)+' 号窗';
+    var queue='Q'+pad(Math.floor(Math.random()*9000)+1000,4);
+    var verify='HD-'+t.getFullYear()+pad(t.getMonth()+1,2)+pad(t.getDate(),2)+'-'+pad(Math.floor(Math.random()*900000)+100000,6);
+    document.getElementById('myRank').textContent='第 '+fmt(claimed)+' 位';
+    document.getElementById('machineNo').textContent=machine;
+    document.getElementById('queueNo').textContent=queue;
+    document.getElementById('verifyNo').textContent=verify;
+    document.getElementById('claimTime').textContent=
+      t.getFullYear()+'-'+pad(t.getMonth()+1,2)+'-'+pad(t.getDate(),2)+' '+
+      pad(t.getHours(),2)+':'+pad(t.getMinutes(),2)+':'+pad(t.getSeconds(),2);
+    document.getElementById('vCode').textContent=verify;
+    document.getElementById('totalClaimed').textContent=fmt(claimed)+' 人';
+    document.getElementById('totalAmount').textContent='-¥'+fmt(claimed*1731);
+    setTimeout(function(){
+      document.querySelectorAll('.bar i').forEach(function(el){el.style.width=el.getAttribute('data-w')+'%';});
+    },250);
+  }
+
+  document.getElementById('claimBtn').addEventListener('click',function(){
+    buzz(30);show('s2');
+    var items=document.querySelectorAll('#steps li');
+    items.forEach(function(li){li.classList.remove('done');});
+    items.forEach(function(li,i){setTimeout(function(){li.classList.add('done');buzz(15);},620*(i+1));});
+    setTimeout(function(){show('s3');fillVoucher();buzz([60,40,120]);confetti();},620*items.length+700);
+  });
+  document.getElementById('againBtn').addEventListener('click',function(){
+    document.querySelectorAll('.bar i').forEach(function(el){el.style.width='0';});
+    show('s1');
+  });
+  var shareText='🎁 我刚领到了专属份额：恒大债务平摊 -¥1,731！总负债2.44万亿，14.08亿人人有份，我是第'+fmt(claimed)+'位领取者，见者有份，快来领你的那份（整活娱乐，别当真）';
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    shareText='🎁 我刚领到了专属份额：恒大债务平摊 -¥1,731！总负债2.44万亿，14.08亿人人有份，我是第'+fmt(claimed)+'位领取者，见者有份，快来领你的那份（整活娱乐，别当真）';
+    function done(){toast.classList.add('show');setTimeout(function(){toast.classList.remove('show');},2200);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(shareText).then(done).catch(fallback);
+    }else{fallback();}
+    function fallback(){
+      var ta=document.createElement('textarea');
+      ta.value=shareText;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');}catch(e){}
+      ta.remove();done();
+    }
+  });
+})();
+</script>
+</body>
+</html>
