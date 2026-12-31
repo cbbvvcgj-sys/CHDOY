@@ -89,8 +89,8 @@ function initAudio(){
   try{
     AC=new (window.AudioContext||window.webkitAudioContext)();
     var comp=AC.createDynamicsCompressor();
-    comp.threshold.value=-16;comp.ratio.value=6;comp.connect(AC.destination);
-    master=AC.createGain();master.gain.value=0.9;master.connect(comp);
+    comp.threshold.value=-12;comp.knee.value=18;comp.ratio.value=12;comp.attack.value=0.002;comp.release.value=0.18;comp.connect(AC.destination);
+    master=AC.createGain();master.gain.value=1.6;master.connect(comp);
     noiseBuf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);
     var d=noiseBuf.getChannelData(0);
     for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;
@@ -113,7 +113,7 @@ function crackleRain(big,t0){
   // 轻“哗哗”底：高通噪声，峰值低、慢慢衰减
   var wash=AC.createBufferSource();wash.buffer=noiseBuf;wash.loop=true;
   var hp2=AC.createBiquadFilter();hp2.type="highpass";hp2.frequency.value=3200;
-  var wg=AC.createGain(),wpeak=big?0.020:0.014;
+  var wg=AC.createGain(),wpeak=big?0.045:0.032;
   wg.gain.setValueAtTime(0.0001,start);
   wg.gain.exponentialRampToValueAtTime(wpeak,start+0.35);
   wg.gain.exponentialRampToValueAtTime(0.0001,start+dur);
@@ -129,7 +129,7 @@ function crackleRain(big,t0){
     var bp=AC.createBiquadFilter();bp.type="bandpass";bp.Q.value=1.1+Math.random()*1.6;
     bp.frequency.value=2600+Math.random()*6800;
     var cg=AC.createGain();
-    var vol=(0.012+Math.random()*0.075)*decay*(big?1:0.75)+0.002;
+    var vol=(0.022+Math.random()*0.135)*decay*(big?1:0.8)+0.004;
     cg.gain.setValueAtTime(vol,ct);
     cg.gain.exponentialRampToValueAtTime(0.0001,ct+0.018+Math.random()*0.045);
     var out=cg;
@@ -151,7 +151,7 @@ function boomSound(big){
     var src=AC.createBufferSource();
     src.buffer=ready[boomIdx++%ready.length];
     src.playbackRate.value=(big?0.94:1.02)+Math.random()*0.1;
-    var g=AC.createGain();g.gain.value=big?1.0:0.72;
+    var g=AC.createGain();g.gain.value=big?1.5:1.1;
     // 高通去掉残余闷底，只留脆响和噼啪
     var hp=AC.createBiquadFilter();hp.type="highpass";hp.frequency.value=90;
     src.connect(hp);hp.connect(g);g.connect(master);src.start(t);
@@ -170,7 +170,7 @@ function trailSound(){
   bp.frequency.value=4200+Math.random()*2800;
   var g=AC.createGain();
   g.gain.setValueAtTime(0.0001,t);
-  g.gain.exponentialRampToValueAtTime(0.03,t+0.02);
+  g.gain.exponentialRampToValueAtTime(0.055,t+0.02);
   g.gain.exponentialRampToValueAtTime(0.0001,t+0.16);
   src.connect(bp);bp.connect(g);g.connect(master);
   src.start(t,Math.random());src.stop(t+0.2);
